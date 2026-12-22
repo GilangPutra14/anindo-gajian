@@ -1,39 +1,35 @@
-import mongoose, { Schema, model, models } from 'mongoose';
+import mongoose, { Schema, Document, Model } from 'mongoose';
 
-export interface IPenggajian {
-  _id?: string;
-  karyawanId: mongoose.Types.ObjectId;
-  periode: string; // Contoh: "2026-11"
+export interface IPenggajian extends Document {
+  karyawanId: mongoose.Types.ObjectId | string;
+  namaKaryawan: string;
+  jabatan: string;
+  periode: string;
   gajiPokok: number;
-  nilaiKinerja: number;
-  predikatKinerja: string;
-  bonusKinerja: number;
-  tunjangan: number;
+  skorKinerja: number;
+  tunjanganKinerja: number;
   potongan: number;
   totalGaji: number;
-  statusBayar: 'draft' | 'dibayar';
-  createdAt?: Date;
-  updatedAt?: Date;
+  status: 'Diterbitkan' | 'Draft';
 }
 
-const PenggajianSchema = new Schema<IPenggajian>(
+const PenggajianSchema: Schema<IPenggajian> = new Schema(
   {
     karyawanId: { type: Schema.Types.ObjectId, ref: 'Karyawan', required: true },
-    periode: { type: String, required: true },
-    gajiPokok: { type: Number, required: true, default: 0 },
-    nilaiKinerja: { type: Number, default: 0 },
-    predikatKinerja: { type: String, default: 'Belum Dinilai' },
-    bonusKinerja: { type: Number, default: 0 },
-    tunjangan: { type: Number, default: 0 },
-    potongan: { type: Number, default: 0 },
-    totalGaji: { type: Number, required: true, default: 0 },
-    statusBayar: { type: String, enum: ['draft', 'dibayar'], default: 'draft' },
+    namaKaryawan: { type: String, required: true, trim: true },
+    jabatan: { type: String, required: true, default: 'Staff' },
+    periode: { type: String, required: true, trim: true },
+    gajiPokok: { type: Number, required: true, min: 0 },
+    skorKinerja: { type: Number, default: 0, min: 0 },
+    tunjanganKinerja: { type: Number, default: 0, min: 0 },
+    potongan: { type: Number, default: 0, min: 0 },
+    totalGaji: { type: Number, required: true, min: 0 },
+    status: { type: String, enum: ['Diterbitkan', 'Draft'], default: 'Diterbitkan' },
   },
   { timestamps: true }
 );
 
-// Mencegah gaji karyawan diproses ganda pada bulan/periode yang sama
-PenggajianSchema.index({ karyawanId: 1, periode: 1 }, { unique: true });
+const Penggajian: Model<IPenggajian> =
+  mongoose.models.Penggajian || mongoose.model<IPenggajian>('Penggajian', PenggajianSchema);
 
-export const Penggajian =
-  models.Penggajian || model<IPenggajian>('Penggajian', PenggajianSchema);
+export default Penggajian;
