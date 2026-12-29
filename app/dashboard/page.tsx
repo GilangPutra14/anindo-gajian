@@ -23,6 +23,11 @@ async function DashboardContent() {
       email: payload.email as string,
       role: payload.role as string,
     };
+
+    // Jika karyawan mengakses /dashboard utama, arahkan otomatis ke portal karyawan
+    if (userData.role === 'karyawan') {
+      redirect('/dashboard/karyawan');
+    }
   } catch {
     redirect('/login');
   }
@@ -57,15 +62,28 @@ async function DashboardContent() {
           </p>
         </div>
 
-        {/* Menu Modul Utama */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Menu Modul Utama (4 Kartu) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <Link
-            href="/dashboard/karyawan"
+            href="/dashboard/data-karyawan"
             className="block bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:border-blue-500 transition"
           >
             <h3 className="font-bold text-gray-800 mb-1">Data Karyawan &rarr;</h3>
             <p className="text-sm text-gray-500 mb-4">
-              Kelola profil, jabatan, dan gaji pokok karyawan.
+              Kelola profil, jabatan, gaji pokok, dan akun login karyawan.
+            </p>
+            <span className="text-xs bg-green-100 text-green-800 px-2.5 py-1 rounded-full font-medium">
+              Aktif / Siap Digunakan
+            </span>
+          </Link>
+
+          <Link
+            href="/dashboard/penugasan"
+            className="block bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:border-blue-500 transition"
+          >
+            <h3 className="font-bold text-gray-800 mb-1">Surat Penugasan &rarr;</h3>
+            <p className="text-sm text-gray-500 mb-4">
+              Upload surat penugasan dan pantau pekerjaan karyawan.
             </p>
             <span className="text-xs bg-green-100 text-green-800 px-2.5 py-1 rounded-full font-medium">
               Aktif / Siap Digunakan

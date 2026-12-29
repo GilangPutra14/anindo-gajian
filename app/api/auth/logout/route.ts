@@ -2,11 +2,10 @@ import { NextResponse } from 'next/server';
 
 export async function POST() {
   const response = NextResponse.json(
-    { message: 'Logout berhasil' },
+    { message: 'Berhasil keluar dari akun' },
     { status: 200 }
   );
 
-  // Hapus cookie token dengan mengatur masa berlakunya menjadi 0
   response.cookies.set('token', '', {
     httpOnly: true,
     expires: new Date(0),
